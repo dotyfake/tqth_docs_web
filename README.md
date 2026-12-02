@@ -1,0 +1,16 @@
+# Dữ liệu Markdown đã chuyển đổi (Mục 01–10)
+
+Chuyển đổi trực tiếp từ các tệp JSON tương ứng trong cùng thư mục (đã loại trừ mục 11 `DataGame` và mục 12 `DataManager` theo yêu cầu).
+
+| Mục | Tệp Markdown | Nguồn JSON |
+|---:|---|---|
+| 01 | [01_chinh_chien_npc_drops.md](./01_chinh_chien_npc_drops.md) | `01_chinh_chien_npc_drops.json` |
+| 02 | [02_tam_bao.md](./02_tam_bao.md) | `02_tam_bao.json` |
+| 03 | [03_det_thuong_minh.md](./03_det_thuong_minh.md) | `03_det_thuong_minh.json` |
+| 04 | [04_cai_tien_and_snc.md](./04_cai_tien_and_snc.md) | `04_cai_tien_and_snc.json` |
+| 05 | [05_than_thu.md](./05_than_thu.md) | `05_than_thu.json` |
+| 06 | [06_cho_den.md](./06_cho_den.md) | `06_cho_den.json` |
+| 07 | [07_cuong_hoa_thoi_luyen.md](./07_cuong_hoa_thoi_luyen.md) | `07_cuong_hoa_thoi_luyen.json` |
+| 08 | [08_binh_chung_don_danh_ky_nang_nang_binh.md](./08_binh_chung_don_danh_ky_nang_nang_binh.md) | `08_binh_chung_don_danh_ky_nang_nang_binh.json` |
+| 09 | [09_thue_and_buildings.md](./09_thue_and_buildings.md) | `09_thue_and_buildings.json` |
+| 10 | [10_giftcode.md](./10_giftcode.md) | `10_giftcode.json` |
