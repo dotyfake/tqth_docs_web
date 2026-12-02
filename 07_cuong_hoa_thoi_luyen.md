@@ -141,41 +141,63 @@
 | 98 | 356 | 198 | 6,840 |
 | 99 | 360 | 199 | 6,960 |
 
+## Cơ chế, Chi phí & Công thức Tẩy luyện
+
+Nguồn: `OtherData`, `DataTayLuyen$$GetValue` (`0x13c3d6c`), `OtherData$$GetStringInfoTayLuyen` (`0x171f9ac`), `TayLuyenManager` (`0x13bcfe8`, `0x13bdeac`, `0x13c1918`) & `PlayerNew$$UserCode_TayLuyen*` (`libil2cpp.so`).
+
+- **Hằng số `OtherData` (`listDataTayLuyen` gồm `34` chỉ số, index `0..33`)**:
+  - `xuTayLuyen = 100` Xu, `xuTayLuyenCao = 500` Xu.
+  - `numTayLuyen = 25`, `numTayLuyenCao = 100`.
+- **Chi phí Xu thực tế theo loại trang bị (`TayLuyenManager`)**:
+  - **Ấn (`type == 4`) — Tẩy luyện thường (`TayLuyenOK`)**: **`100 Xu`** (không khóa dòng) hoặc **`300 Xu`** (`xuTayLuyen * 3` khi bật khóa/toggle).
+  - **Ấn (`type == 4`) — Tẩy luyện cao (`TayLuyenCaoOK`)**: **`500 Xu`** (không khóa) hoặc **`1,500 Xu`** (`xuTayLuyenCao * 3` khi bật khóa).
+  - **Trang bị khác (`type != 4`) — Tẩy luyện / Hấp thụ (`ClickHapThu`, `TayLuyenOK`, `TayLuyenCaoOK`)**:
+    - Hấp thụ / Tẩy thường: **`numHT * 6 + 6` Xu** (tăng `6` Xu mỗi lượt `OtherPlayerInfo.numHT`: `6, 12, 18, ...`).
+    - Hấp thụ cao / Tẩy cao: **`numHT * 30 + 30` Xu** (nút Hấp thụ cao hiển thị `30, 60, 90, ...` Xu) hoặc kiểm tra `500 / 1,500 Xu` qua `TayLuyenCaoOK`.
+- **Công thức giá trị dòng tẩy (`DataTayLuyen$$GetValue(valueTayLuyen)`)**:
+  - `val = (startValue + scaleValue * (valueTayLuyen + 1)) / 10000.0`
+  - **Hiển thị (`OtherData$$GetStringInfoTayLuyen(index, value)`)**:
+    - Với `index <= 29` (`0..29`): hiển thị dạng phần trăm `val * 100.0` (tức `(startValue + scaleValue * (value + 1)) / 100`%).
+    - Với `index > 29` (`30..33`: *Nộ đầu*, *Dũng*, *Kỹ*, *Trí*): hiển thị số nguyên `(int)(val * 100.0 + 0.2)`.
+- **Trạng thái RNG server (`UserCode_TayLuyen`)**:
+  - Cả hai hàm RPC `PlayerNew$$UserCode_TayLuyen__String__String__Int32__Int32` (`0x172a3b4`, `ret` 4 byte) và `PlayerNew$$UserCode_TayLuyen__String__String__Boolean__Int32__Int32` (`0x173b118`, stub kiểm tra username rồi `ret`) đều bị strip khỏi APK client.
+  - Vì vậy, **xác suất ra từng chỉ số (`0..33`) và xác suất nhảy bậc `valueTayLuyen` (kể cả ngưỡng sử dụng `numTayLuyen = 25` / `numTayLuyenCao = 100`) được xử lý hoàn toàn trên server (`#if UNITY_SERVER`)** và không nằm trong dữ liệu client.
+
 ## Bảng `listDataTayLuyen` (34 chỉ số)
 
-| # | Tên dòng | `startValue` | `scaleValue` |
-|---:|---|---:|---:|
-| 0 | Công vật | 0 | 50 |
-| 1 | Công phép | 0 | 50 |
-| 2 | Công mưu | 0 | 50 |
-| 3 | Thủ vật | 50 | 100 |
-| 4 | Thủ phép | 50 | 100 |
-| 5 | Thủ mưu | 50 | 100 |
-| 6 | Chính xác | 50 | 100 |
-| 7 | Né tránh | 0 | 100 |
-| 8 | Bạo kích | 0 | 100 |
-| 9 | Bền bỉ | 150 | 200 |
-| 10 | Phản kích | 50 | 100 |
-| 11 | Chống đỡ | 0 | 100 |
-| 12 | Khống chế | 100 | 150 |
-| 13 | Kiên định | 150 | 200 |
-| 14 | Minh mẫn | 100 | 100 |
-| 15 | Túc trí | 100 | 150 |
-| 16 | Xuyên giáp | 0 | 100 |
-| 17 | Xuyên phép | 0 | 100 |
-| 18 | Xuyên Mưu | 0 | 100 |
-| 19 | Hút máu | 0 | 100 |
-| 20 | Hồi máu | 0 | 150 |
-| 21 | Hồi phục | 0 | 100 |
-| 22 | Tăng nộ | 0 | 200 |
-| 23 | Lính | 0 | 50 |
-| 24 | Miễn s.t | 0 | 100 |
-| 25 | Giảm s.t | 0 | 150 |
-| 26 | Tăng s.t | 0 | 100 |
-| 27 | Phòng thủ | 100 | 50 |
-| 28 | Công binh | 0 | 100 |
-| 29 | Thủ binh | 0 | 150 |
-| 30 | Nộ đầu | 0 | 250 |
-| 31 | Dũng | 50 | 50 |
-| 32 | Kỹ | 50 | 50 |
-| 33 | Trí | 50 | 50 |
+| # | Tên dòng | `startValue` | `scaleValue` | Bậc 0 (`value=0`) | Mỗi `+1` bậc |
+|---:|---|---:|---:|---:|---:|
+| 0 | Công vật | 0 | 50 | 0.5% | +0.5% |
+| 1 | Công phép | 0 | 50 | 0.5% | +0.5% |
+| 2 | Công mưu | 0 | 50 | 0.5% | +0.5% |
+| 3 | Thủ vật | 50 | 100 | 1.5% | +1.0% |
+| 4 | Thủ phép | 50 | 100 | 1.5% | +1.0% |
+| 5 | Thủ mưu | 50 | 100 | 1.5% | +1.0% |
+| 6 | Chính xác | 50 | 100 | 1.5% | +1.0% |
+| 7 | Né tránh | 0 | 100 | 1.0% | +1.0% |
+| 8 | Bạo kích | 0 | 100 | 1.0% | +1.0% |
+| 9 | Bền bỉ | 150 | 200 | 3.5% | +2.0% |
+| 10 | Phản kích | 50 | 100 | 1.5% | +1.0% |
+| 11 | Chống đỡ | 0 | 100 | 1.0% | +1.0% |
+| 12 | Khống chế | 100 | 150 | 2.5% | +1.5% |
+| 13 | Kiên định | 150 | 200 | 3.5% | +2.0% |
+| 14 | Minh mẫn | 100 | 100 | 2.0% | +1.0% |
+| 15 | Túc trí | 100 | 150 | 2.5% | +1.5% |
+| 16 | Xuyên giáp | 0 | 100 | 1.0% | +1.0% |
+| 17 | Xuyên phép | 0 | 100 | 1.0% | +1.0% |
+| 18 | Xuyên Mưu | 0 | 100 | 1.0% | +1.0% |
+| 19 | Hút máu | 0 | 100 | 1.0% | +1.0% |
+| 20 | Hồi máu | 0 | 150 | 1.5% | +1.5% |
+| 21 | Hồi phục | 0 | 100 | 1.0% | +1.0% |
+| 22 | Tăng nộ | 0 | 200 | 2.0% | +2.0% |
+| 23 | Lính | 0 | 50 | 0.5% | +0.5% |
+| 24 | Miễn s.t | 0 | 100 | 1.0% | +1.0% |
+| 25 | Giảm s.t | 0 | 150 | 1.5% | +1.5% |
+| 26 | Tăng s.t | 0 | 100 | 1.0% | +1.0% |
+| 27 | Phòng thủ | 100 | 50 | 1.5% | +0.5% |
+| 28 | Công binh | 0 | 100 | 1.0% | +1.0% |
+| 29 | Thủ binh | 0 | 150 | 1.5% | +1.5% |
+| 30 | Nộ đầu | 0 | 250 | 2 (`2.5`) | +2.5 (làm tròn xuống) |
+| 31 | Dũng | 50 | 50 | 1 (`1.0`) | +0.5 (làm tròn xuống) |
+| 32 | Kỹ | 50 | 50 | 1 (`1.0`) | +0.5 (làm tròn xuống) |
+| 33 | Trí | 50 | 50 | 1 (`1.0`) | +0.5 (làm tròn xuống) |

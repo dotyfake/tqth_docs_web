@@ -51,9 +51,9 @@
   {
     "id": "07_cuong_hoa_thoi_luyen.md",
     "code": "07",
-    "title": "Cường hóa, Thôi luyện & Ma lực",
+    "title": "Cường hóa, Thôi luyện & Tẩy luyện",
     "category": "Trang bị",
-    "summary": "200 cấp cường hóa, hoàn trả, phân giải, thiên phú & 34 dòng tẩy luyện"
+    "summary": "200 cấp cường hóa, hoàn trả, phân giải, thiên phú, chi phí & công thức 34 dòng tẩy luyện"
   },
   {
     "id": "08_binh_chung_don_danh_ky_nang_nang_binh.md",
@@ -81,6 +81,6 @@
     "code": "11",
     "title": "Ủy Phái (Ngựa & Phi Phong)",
     "category": "Trang bị",
-    "summary": "10 bậc Ủy Phái, chi phí Bạc/Xu, xóa đóng băng, Linh Thú (lv >= 99) & tỉ lệ từng món"
+    "summary": "10 bậc Ủy Phái, chi phí Bạc/Xu, xóa đóng băng, Linh Thú (10%/12.5%, lv >= 99), listDataLt & tỉ lệ từng món"
   }
 ]
