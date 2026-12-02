@@ -163,6 +163,28 @@ Nguồn: `OtherData`, `DataTayLuyen$$GetValue` (`0x13c3d6c`), `OtherData$$GetStr
   - Cả hai hàm RPC `PlayerNew$$UserCode_TayLuyen__String__String__Int32__Int32` (`0x172a3b4`, `ret` 4 byte) và `PlayerNew$$UserCode_TayLuyen__String__String__Boolean__Int32__Int32` (`0x173b118`, stub kiểm tra username rồi `ret`) đều bị strip khỏi APK client.
   - Vì vậy, **xác suất ra từng chỉ số (`0..33`) và xác suất nhảy bậc `valueTayLuyen` (kể cả ngưỡng sử dụng `numTayLuyen = 25` / `numTayLuyenCao = 100`) được xử lý hoàn toàn trên server (`#if UNITY_SERVER`)** và không nằm trong dữ liệu client.
 
+## Cơ chế & Công thức Hấp thụ trang bị tăng lính (`PlayerItem.ht`)
+
+Nguồn: `PlayerItem$$get_health` (`0x17d5538`), `PlayerItem$$GetHealth` (`0x17d7188`), `PlayerItem$$get_getTextHealth` (`0x17d5d50`), `PlayerItem$$get_hieuQua` (`0x17d64fc`), `ItemNewInfo$$GetHealth` (`0x133d544`), `PlayerCharacter$$MaxHealth` (`0x17cff94`) & `TayLuyenManager` (`libil2cpp.so`).
+
+- **Công thức Lính cộng thêm từ điểm Hấp thụ `ht` (`PlayerItem.ht`, offset `0x38`)**:
+  - **6 loại trang bị `0..5`** (*Vũ Khí, Ngựa, Sách, Giáp, Phi Phong, Mũ* — toàn bộ đều có `healthBase = 4` trong `DataGame`):
+    - $\text{health} = \left\lfloor \text{healthBase} \times (\text{level} + 1) \times \left(1 + \frac{ht}{1000}\right) \right\rfloor = \left\lfloor 4 \times (\text{level} + 1) \times \left(1 + \frac{ht}{1000}\right) \right\rfloor$
+    - Khi `hieugiac5 != 0` *(giá trị binh chủng id `99`)* và `type <= 2` (*Vũ Khí, Ngựa, Sách*), `PlayerItem$$GetHealth` trả về `value + health` (với `value = valueBase + level * valueByLevel + tl`).
+  - **Riêng Ấn (`type == 6`)** *(trong `DataGame`, tất cả Ấn có `healthBase = 0`)*:
+    - $\text{GetHealth}_{\text{Ấn}} = \left\lfloor (\text{valueBase} + \text{level} \times \text{valueByLevel} + tl) \times \left(1 + \frac{ht}{1000}\right) \right\rfloor$
+    - Trên UI (`get_getTextHealth`), Ấn hiển thị phần trăm hấp thụ **`(ht / 10.0)%`** (tức mỗi `10` điểm `ht` = `+1.0%` lính cộng từ chỉ số Ấn); 6 loại trang bị còn lại hiển thị trực tiếp số nguyên `get_health`.
+- **Tổng Lính trang bị của tướng (`ItemNewInfo$$GetHealth`)**:
+  - Cộng dồn `PlayerItem$$GetHealth(hieugiac5)` của mọi trang bị đang mặc, cộng thêm phần từ **Linh Thú Ấn** (`floor(valueLt * (max(lvNguLinh - 4, 0) + 10) / 10)`), sau đó đưa vào `PlayerCharacter$$MaxHealth` cùng Lính nền tướng/binh chủng, Kỹ năng, Thần thú, Mệnh tinh (`MenhTinhC$$GetValue(6)`), Sở nghiên cứu (`GetLinhSnc`) rồi nhân với tổng hệ số `% Lính` (*Tẩy luyện dòng #23 + Binh chủng + Công trình + Thiên phú 2 Linh thú Ấn*).
+- **Điều kiện chọn đồ & Chi phí Xu Hấp thụ (`TayLuyenManager`)**:
+  - **Điều kiện trang bị phôi (`SelectItem`, `hox`)**: trang bị dùng làm nguyên liệu hấp thụ phải chưa khóa (`isLock == false`), đang ở túi (nếu là đồ đang mặc hoặc đã cường hóa `level >= 1` sẽ bị UI chặn làm phôi).
+  - **Chi phí Xu**:
+    - Hấp thụ thường (`ClickHapThu`, `TayLuyenOK`, `hox`): **`numHT * 6 + 6` Xu** (`6, 12, 18, ...` theo số lần đã hấp thụ `OtherPlayerInfo.numHT`).
+    - Hấp thụ cao (`ClickHapThu`, `TayLuyenCaoOK`, `hox`): nút UI hiển thị **`numHT * 30 + 30` Xu** (`30, 60, 90, ...`); khi xác nhận qua `TayLuyenCaoOK` / `hox` kiểm tra **`500 Xu`** (`xuTayLuyenCao`, hoặc `1,500 Xu` nếu bật toggle `x3`).
+- **Hệ số phụ trợ & Trạng thái server (`UserCode_HapThu`)**:
+  - RPC `PlayerNew$$UserCode_HapThu__String__Int32__Int32__Int32` (`0x1751360`) là stub trên client (`#if UNITY_SERVER`). Do đó **mức `ht` tăng thêm mỗi lượt hấp thụ (thường vs cao) và quy tắc quy đổi theo phôi nằm trên server**.
+  - Client còn giữ các công thức phụ trợ trong `PlayerItem`: `hieuQuaBase` (`White=2, Green=5, Blue=10, Yellow=20, Red=50, Purple=100`), `hieuQua = level * hieuQuaBase` và `tienDo = (ht * 100) / (level + 1)`.
+
 ## Bảng `listDataTayLuyen` (34 chỉ số)
 
 | # | Tên dòng | `startValue` | `scaleValue` | Bậc 0 (`value=0`) | Mỗi `+1` bậc |

@@ -51,9 +51,9 @@
   {
     "id": "07_cuong_hoa_thoi_luyen.md",
     "code": "07",
-    "title": "Cường hóa, Thôi luyện & Tẩy luyện",
+    "title": "Cường hóa, Thôi luyện, Tẩy luyện & Hấp thụ",
     "category": "Trang bị",
-    "summary": "200 cấp cường hóa, hoàn trả, phân giải, thiên phú, chi phí & công thức 34 dòng tẩy luyện"
+    "summary": "200 cấp cường hóa, hoàn trả, phân giải, công thức hấp thụ tăng lính & 34 dòng tẩy luyện"
   },
   {
     "id": "08_binh_chung_don_danh_ky_nang_nang_binh.md",
@@ -82,5 +82,12 @@
     "title": "Ủy Phái (Ngựa & Phi Phong)",
     "category": "Trang bị",
     "summary": "10 bậc Ủy Phái, chi phí Bạc/Xu, xóa đóng băng, Linh Thú (10%/12.5%, lv >= 99), listDataLt & tỉ lệ từng món"
+  },
+  {
+    "id": "12_menh_tinh.md",
+    "code": "12",
+    "title": "Mệnh Tinh (Săn Mệnh)",
+    "category": "Bồi dưỡng",
+    "summary": "5 bậc Săn Mệnh (listRate tổng 10,000), 7 phẩm chất, 11 thuộc tính, công thức EXP & mở ô"
   }
 ]

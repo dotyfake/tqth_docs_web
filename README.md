@@ -1,4 +1,4 @@
-# Dữ liệu Markdown đã chuyển đổi (Mục 01–11)
+# Dữ liệu Markdown đã chuyển đổi (Mục 01–12)
 
 Chuyển đổi trực tiếp từ dữ liệu trích xuất của `com.TikaZin.TQTH` (đã loại trừ mục `DataGame` và `DataManager`).
 
@@ -15,3 +15,4 @@ Chuyển đổi trực tiếp từ dữ liệu trích xuất của `com.TikaZin.
 | 09 | [09_thue_and_buildings.md](./09_thue_and_buildings.md) | `09_thue_and_buildings.json` |
 | 10 | [10_giftcode.md](./10_giftcode.md) | `10_giftcode.json` |
 | 11 | [11_uy_phai.md](./11_uy_phai.md) | `12_data_manager_full.json` (`dataUyPhai`) |
+| 12 | [12_menh_tinh.md](./12_menh_tinh.md) | `level0` (`MenhTinhManager.data`) |
