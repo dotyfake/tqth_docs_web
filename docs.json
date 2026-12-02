@@ -75,5 +75,12 @@
     "title": "Giftcode",
     "category": "Hệ thống",
     "summary": "Trạng thái DataGame.listGiftCode trên APK client"
+  },
+  {
+    "id": "11_uy_phai.md",
+    "code": "11",
+    "title": "Ủy Phái (Ngựa & Phi Phong)",
+    "category": "Trang bị",
+    "summary": "10 bậc Ủy Phái, chi phí Bạc/Xu, xóa đóng băng, Linh Thú (lv >= 99) & tỉ lệ từng món"
   }
 ]

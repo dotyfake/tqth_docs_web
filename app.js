@@ -399,7 +399,8 @@
         { id: '07_cuong_hoa_thoi_luyen.md', code: '07', title: 'Cường hóa & Thôi luyện', category: 'Trang bị' },
         { id: '08_binh_chung_don_danh_ky_nang_nang_binh.md', code: '08', title: 'Binh chủng & Kỹ năng', category: 'Chiến đấu' },
         { id: '09_thue_and_buildings.md', code: '09', title: 'Thu thuế & Công trình', category: 'Thành trì' },
-        { id: '10_giftcode.md', code: '10', title: 'Giftcode', category: 'Hệ thống' }
+        { id: '10_giftcode.md', code: '10', title: 'Giftcode', category: 'Hệ thống' },
+        { id: '11_uy_phai.md', code: '11', title: 'Ủy Phái (Ngựa & Phi Phong)', category: 'Trang bị' }
       ];
     }
     renderSidebar();
