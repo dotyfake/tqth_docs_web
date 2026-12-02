@@ -1,0 +1,79 @@
+[
+  {
+    "id": "README.md",
+    "code": "00",
+    "title": "Tổng quan & Mục lục",
+    "category": "Tổng quan",
+    "summary": "Danh sách toàn bộ tài liệu Markdown dữ liệu game TQTH (Mục 01–10)"
+  },
+  {
+    "id": "01_chinh_chien_npc_drops.md",
+    "code": "01",
+    "title": "Chinh chiến NPC (Trang bị & Binh hồn)",
+    "category": "Chiến đấu",
+    "summary": "98 NPC rớt trang bị, 10 NPC Binh hồn (id=-10) & ngưỡng hiển thị UI"
+  },
+  {
+    "id": "02_tam_bao.md",
+    "code": "02",
+    "title": "Tầm bảo (x1 & x3)",
+    "category": "Hoạt động",
+    "summary": "Chi phí Chiến tích / Xu và 20 ô phần thưởng list_x1, list_x3"
+  },
+  {
+    "id": "03_det_thuong_minh.md",
+    "code": "03",
+    "title": "Dệt & 12 Thương Minh",
+    "category": "Kinh tế",
+    "summary": "11 bậc vải, công thức DetInfo.Det & hiệu ứng 12 Thương Minh (lv >= 81)"
+  },
+  {
+    "id": "04_cai_tien_and_snc.md",
+    "code": "04",
+    "title": "Cải tiến tướng & Sở nghiên cứu",
+    "category": "Nâng cấp",
+    "summary": "4 mức cải tiến, Chuyển tâm, 20 mốc valueUp & 12 nhánh SNC"
+  },
+  {
+    "id": "05_than_thu.md",
+    "code": "05",
+    "title": "Thần thú & Linh thú",
+    "category": "Bồi dưỡng",
+    "summary": "12 Thần thú, kỹ năng, 8 cấp Linh thú & điều kiện nuôi Bạc/Xu"
+  },
+  {
+    "id": "06_cho_den.md",
+    "code": "06",
+    "title": "Chợ đen & Cửa tiệm",
+    "category": "Kinh tế",
+    "summary": "41 vật phẩm Chợ đen (totalWeight=2079), thuật toán rút 9 ô & shop khác"
+  },
+  {
+    "id": "07_cuong_hoa_thoi_luyen.md",
+    "code": "07",
+    "title": "Cường hóa, Thôi luyện & Ma lực",
+    "category": "Trang bị",
+    "summary": "200 cấp cường hóa, hoàn trả, phân giải, thiên phú & 34 dòng tẩy luyện"
+  },
+  {
+    "id": "08_binh_chung_don_danh_ky_nang_nang_binh.md",
+    "code": "08",
+    "title": "Binh chủng, Đòn đánh & Kỹ năng",
+    "category": "Chiến đấu",
+    "summary": "118 binh chủng, 74 đòn đánh, 55 kỹ năng, giá nâng binh & 113 NangBinhType"
+  },
+  {
+    "id": "09_thue_and_buildings.md",
+    "code": "09",
+    "title": "Thu thuế, Câu hỏi & 20 Công trình",
+    "category": "Thành trì",
+    "summary": "ThueData (22.5% / 5%), 68 câu hỏi, Đại điện, Xưởng vàng & 200 cấp nâng"
+  },
+  {
+    "id": "10_giftcode.md",
+    "code": "10",
+    "title": "Giftcode",
+    "category": "Hệ thống",
+    "summary": "Trạng thái DataGame.listGiftCode trên APK client"
+  }
+]

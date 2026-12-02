@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TQTH Data Docs — Trình xem dữ liệu Markdown</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+</head>
+<body>
+  <div id="backdrop" class="backdrop" aria-hidden="true"></div>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar" aria-label="Danh sách tài liệu">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-badge">TQTH</span>
+          <div>
+            <div class="brand-title">Data Markdown</div>
+            <div class="brand-sub">com.TikaZin.TQTH</div>
+          </div>
+        </div>
+        <button id="closeSidebar" class="icon-btn mobile-only" title="Đóng menu" aria-label="Đóng menu">✕</button>
+      </div>
+
+      <div class="search-box">
+        <input id="globalSearch" type="search" placeholder="Tìm trên toàn bộ 11 file... (Ctrl+K)" autocomplete="off" />
+        <div id="searchStatus" class="search-status"></div>
+      </div>
+
+      <div id="globalResults" class="global-results hidden"></div>
+
+      <nav id="docList" class="doc-list"></nav>
+
+      <div class="sidebar-footer">
+        <span>GitHub Pages Static Viewer</span>
+        <span id="totalDocsStat"></span>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openSidebar" class="icon-btn mobile-only" title="Mở danh sách" aria-label="Mở danh sách">☰</button>
+          <div class="breadcrumb">
+            <span id="currentCode" class="code-pill">00</span>
+            <span id="currentFile" class="file-name">README.md</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="table-filter-wrap">
+            <input id="tableFilter" type="search" placeholder="Lọc dòng bảng / từ khóa trong trang..." autocomplete="off" />
+            <span id="filterBadge" class="filter-badge hidden"></span>
+          </div>
+          <button id="toggleRaw" class="btn" title="Chuyển xem Markdown gốc">Raw MD</button>
+          <button id="copyMd" class="btn" title="Sao chép nội dung Markdown">Copy</button>
+          <a id="githubLink" class="btn hidden" target="_blank" rel="noopener noreferrer" title="Xem file gốc trên GitHub">GitHub ↗</a>
+          <button id="toggleTheme" class="icon-btn" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện">◐</button>
+        </div>
+      </header>
+
+      <div class="content-area">
+        <main class="doc-main">
+          <div id="fileWarning" class="alert-box hidden"></div>
+          <article id="markdownBody" class="markdown-body"></article>
+          <pre id="rawBody" class="raw-body hidden"><code></code></pre>
+        </main>
+
+        <aside id="tocPanel" class="toc-panel" aria-label="Mục lục trang">
+          <div class="toc-title">Trong trang này</div>
+          <ul id="tocList" class="toc-list"></ul>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
