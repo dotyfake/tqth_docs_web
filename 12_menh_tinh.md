@@ -10,9 +10,9 @@ Nguồn: `MenhTinhManager.data` (`MenhTinhData` từ `level0` MonoBehaviour `pid
   - `type = 0` (**Trắng**): `4` tên rác (*Vô Tài, Thập Suy, Cửu Bại, Tảo Bá*), không cho chỉ số chiến đấu (`exp = 0`), giá bán `1,000 Bạc`.
   - `type = 1..6` (**Lục → Vàng → Đỏ → Tím → Cam → Chân/Hồng**): mỗi phẩm chất gồm `11` Mệnh Tinh tương ứng `11` thuộc tính `thuocTinh[0..10]`.
 - **Công thức EXP lên cấp (`MenhTinhData$$GetStringExp @ 0x14c7ea4`)**:
-  - $\text{EXP cần} = \text{type.exp} \times 2^{\text{lv} + 1}$ (với `lv` hiện tại bắt đầu từ `0`).
+  - `EXP cần = type.exp * 2^(lv + 1)` (với `lv` hiện tại bắt đầu từ `0`).
 - **Công thức chỉ số Mệnh Tinh (`Index$$GetValueMenhTinh @ 0x14378ec`)**:
-  - $\text{Value} = (\text{indexA} + \text{indexB} \times (\text{type} - 1)) + (\text{indexC} + \text{indexD} \times (\text{type} - 1)) \times \text{lv}$
+  - `Value = (indexA + indexB * (type - 1)) + (indexC + indexD * (type - 1)) * lv`
   - Với `type = 1..6` (*Lục = 1, Vàng = 2, Đỏ = 3, Tím = 4, Cam = 5, Chân/Hồng = 6*) và cấp `lv >= 0`.
 - **Ghi chú server**: `PlayerNew$$UserCode_SanMenh__String__Int32__Boolean` (`0x1756c78`) và các `UserCode_*MenhTinh*` trên APK client đều là stub `ret` rỗng → server thực thi random dựa trên cấu hình `MenhTinhData` và trả kết quả về `MenhTinhManager$$SanMenhCb`.
 

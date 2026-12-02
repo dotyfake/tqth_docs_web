@@ -165,25 +165,33 @@ Nguồn: `OtherData`, `DataTayLuyen$$GetValue` (`0x13c3d6c`), `OtherData$$GetStr
 
 ## Cơ chế & Công thức Hấp thụ trang bị tăng lính (`PlayerItem.ht`)
 
-Nguồn: `PlayerItem$$get_health` (`0x17d5538`), `PlayerItem$$GetHealth` (`0x17d7188`), `PlayerItem$$get_getTextHealth` (`0x17d5d50`), `PlayerItem$$get_hieuQua` (`0x17d64fc`), `ItemNewInfo$$GetHealth` (`0x133d544`), `PlayerCharacter$$MaxHealth` (`0x17cff94`) & `TayLuyenManager` (`libil2cpp.so`).
+Nguồn: `level0` UI (`Text note hap thu`, `Bt hap thu`), `PlayerItem$$get_health` (`0x17d5538`), `PlayerItem$$GetHealth` (`0x17d7188`), `PlayerItem$$get_getTextHealth` (`0x17d5d50`), `ItemNewInfo$$GetHealth` (`0x133d544`), `PlayerCharacter$$MaxHealth` (`0x17cff94`) & `TayLuyenManager` (`libil2cpp.so`).
 
-- **Công thức Lính cộng thêm từ điểm Hấp thụ `ht` (`PlayerItem.ht`, offset `0x38`)**:
-  - **6 loại trang bị `0..5`** (*Vũ Khí, Ngựa, Sách, Giáp, Phi Phong, Mũ* — toàn bộ đều có `healthBase = 4` trong `DataGame`):
-    - $\text{health} = \left\lfloor \text{healthBase} \times (\text{level} + 1) \times \left(1 + \frac{ht}{1000}\right) \right\rfloor = \left\lfloor 4 \times (\text{level} + 1) \times \left(1 + \frac{ht}{1000}\right) \right\rfloor$
-    - Khi `hieugiac5 != 0` *(giá trị binh chủng id `99`)* và `type <= 2` (*Vũ Khí, Ngựa, Sách*), `PlayerItem$$GetHealth` trả về `value + health` (với `value = valueBase + level * valueByLevel + tl`).
-  - **Riêng Ấn (`type == 6`)** *(trong `DataGame`, tất cả Ấn có `healthBase = 0`)*:
-    - $\text{GetHealth}_{\text{Ấn}} = \left\lfloor (\text{valueBase} + \text{level} \times \text{valueByLevel} + tl) \times \left(1 + \frac{ht}{1000}\right) \right\rfloor$
-    - Trên UI (`get_getTextHealth`), Ấn hiển thị phần trăm hấp thụ **`(ht / 10.0)%`** (tức mỗi `10` điểm `ht` = `+1.0%` lính cộng từ chỉ số Ấn); 6 loại trang bị còn lại hiển thị trực tiếp số nguyên `get_health`.
-- **Tổng Lính trang bị của tướng (`ItemNewInfo$$GetHealth`)**:
-  - Cộng dồn `PlayerItem$$GetHealth(hieugiac5)` của mọi trang bị đang mặc, cộng thêm phần từ **Linh Thú Ấn** (`floor(valueLt * (max(lvNguLinh - 4, 0) + 10) / 10)`), sau đó đưa vào `PlayerCharacter$$MaxHealth` cùng Lính nền tướng/binh chủng, Kỹ năng, Thần thú, Mệnh tinh (`MenhTinhC$$GetValue(6)`), Sở nghiên cứu (`GetLinhSnc`) rồi nhân với tổng hệ số `% Lính` (*Tẩy luyện dòng #23 + Binh chủng + Công trình + Thiên phú 2 Linh thú Ấn*).
-- **Điều kiện chọn đồ & Chi phí Xu Hấp thụ (`TayLuyenManager`)**:
-  - **Điều kiện trang bị phôi (`SelectItem`, `hox`)**: trang bị dùng làm nguyên liệu hấp thụ phải chưa khóa (`isLock == false`), đang ở túi (nếu là đồ đang mặc hoặc đã cường hóa `level >= 1` sẽ bị UI chặn làm phôi).
-  - **Chi phí Xu**:
-    - Hấp thụ thường (`ClickHapThu`, `TayLuyenOK`, `hox`): **`numHT * 6 + 6` Xu** (`6, 12, 18, ...` theo số lần đã hấp thụ `OtherPlayerInfo.numHT`).
-    - Hấp thụ cao (`ClickHapThu`, `TayLuyenCaoOK`, `hox`): nút UI hiển thị **`numHT * 30 + 30` Xu** (`30, 60, 90, ...`); khi xác nhận qua `TayLuyenCaoOK` / `hox` kiểm tra **`500 Xu`** (`xuTayLuyenCao`, hoặc `1,500 Xu` nếu bật toggle `x3`).
-- **Hệ số phụ trợ & Trạng thái server (`UserCode_HapThu`)**:
-  - RPC `PlayerNew$$UserCode_HapThu__String__Int32__Int32__Int32` (`0x1751360`) là stub trên client (`#if UNITY_SERVER`). Do đó **mức `ht` tăng thêm mỗi lượt hấp thụ (thường vs cao) và quy tắc quy đổi theo phôi nằm trên server**.
-  - Client còn giữ các công thức phụ trợ trong `PlayerItem`: `hieuQuaBase` (`White=2, Green=5, Blue=10, Yellow=20, Red=50, Purple=100`), `hieuQua = level * hieuQuaBase` và `tienDo = (ht * 100) / (level + 1)`.
+### 1. Cách hoạt động (dễ hiểu)
+- **Mở khóa**: Mở ở **cấp 100**.
+- **Cách thực hiện**: Chọn **1 trang bị chính** (cần tăng lính) và **1 nguyên liệu phôi** (đồ chưa khóa `isLock == false`, đang ở túi và chưa cường hóa `level == 0`).
+- **Kết quả**: Khi bấm hấp thụ, **nguyên liệu sẽ mất đi**. Nếu thành công, trang bị chính được cộng thêm điểm hấp thụ `ht` (hiển thị tăng lính theo `%`, cứ **`10` điểm `ht` = `+1%` lính**).
+
+### 2. So sánh 2 lựa chọn Hấp thụ & Tỉ lệ thành công
+
+| Lựa chọn | Tỉ lệ thành công | Chi phí hiển thị trên nút (`ClickHapThu`) | Kiểm tra điều kiện Xu trên client | Ghi chú |
+|---|---|---|---|---|
+| **Hấp thụ thường** | **Có tỉ lệ thất bại** *(server quyết định, không lưu `%` cố định ở client)* | `numHT × 6 + 6` Xu (`6, 12, 18, ...` Xu) | `numHT × 6 + 6` Xu | Tăng `+6` Xu mỗi lượt (`OtherPlayerInfo.numHT`) |
+| **Hấp thụ cao** | **`100%` (Chắc chắn thành công)** | `numHT × 30 + 30` Xu (`30, 60, 90, ...` Xu) | `500 Xu` *(trong `TayLuyenCaoOK`)* | UI game ghi rõ *"Hấp thụ cao chắc chắn thành công"*; code client check `xuTayLuyenCao = 500`, server xử lý trừ thực tế |
+
+### 3. Công thức tính Lính nhận được từ Hấp thụ (`ht`)
+- **Với 6 loại trang bị `0..5`** (*Vũ Khí, Ngựa, Sách, Giáp, Phi Phong, Mũ* — đều có `healthBase = 4`):
+  - `Lính trang bị = floor(4 * (cấp cường hóa + 1) * (1 + ht / 1000))`
+  - *Ví dụ dễ hiểu*: Một món đồ cấp `100` (`level = 99`) chưa hấp thụ cho `4 × 100 = 400` Lính. Nếu hấp thụ đạt `ht = 500` (`+50%`), món đó tăng thành `400 × 1.5 = 600` Lính (`+200` Lính thêm).
+  - *Ngoại lệ binh chủng (`hieugiac5 != 0`)*: Với Vũ Khí (`0`), Ngựa (`1`), Sách (`2`), `PlayerItem$$GetHealth` cộng thêm `value` (`valueBase + level × valueByLevel + tl`) vào tổng Lính trang bị.
+- **Với Ấn (`type == 6`)** *(có `healthBase = 0`)*:
+  - `Lính Ấn = floor((valueBase + cấp cường hóa * valueByLevel + thôi luyện) * (1 + ht / 1000))`
+  - Trên giao diện Ấn (`get_getTextHealth`), phần hấp thụ hiển thị trực tiếp là **`(ht / 10.0)%`** (ví dụ `ht = 250` hiện `25%`).
+- **Gộp vào tổng Lính của tướng (`PlayerCharacter$$MaxHealth`)**:
+  - Tổng `GetHealth` của toàn bộ đồ + Linh Thú Ấn (`floor(valueLt × (max(lvNgũLinh - 4, 0) + 10) / 10)`) được cộng chung với Lính nền tướng/binh chủng, Kỹ năng, Thần thú, Mệnh tinh (`MenhTinhC$$GetValue(6)`), Sở nghiên cứu (`GetLinhSnc`), rồi tất cả nhân thêm `% Lính` tổng (*Tẩy luyện #23 + Binh chủng + Công trình + Thiên phú 2 Linh thú Ấn*).
+- **Dữ liệu nằm trên server (`UserCode_HapThu`)**:
+  - `PlayerNew$$UserCode_HapThu__String__Int32__Int32__Int32` (`0x1751360`) trên client là stub rỗng (`#if UNITY_SERVER`). Vì vậy **tỉ lệ `%` cụ thể của Hấp thụ thường** và **mức `ht` tăng thêm mỗi lần thành công** được tính trên server, không nằm trong APK client.
+  - Ngoài `ht`, client còn có `hieuQuaBase` (`White=2, Green=5, Blue=10, Yellow=20, Red=50, Purple=100`), `hieuQua = level × hieuQuaBase` và `tienDo = (ht × 100) / (level + 1)`.
 
 ## Bảng `listDataTayLuyen` (34 chỉ số)
 
